@@ -1,41 +1,28 @@
 import com.example.Feline;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.Mockito;
-import org.mockito.Spy;
-import org.mockito.junit.MockitoJUnitRunner;
 import java.util.List;
 import static org.junit.Assert.assertEquals;
 
-@RunWith(MockitoJUnitRunner.class)
 public class FelineTests {
 
-    @Spy
-    private Feline felineSpy;
 
     @Test
-    public void eatMeat_returnCorrectPredatorTest () throws Exception {
+    public void eatMeatReturnCorrectFoodTest () throws Exception {
 
-        List<String> fakeFood = List.of("Несуществующая еда", "Еще какая-нибудь еда");
-        Mockito
-                .when(felineSpy.getFood("Хищник"))
-                .thenReturn(fakeFood);
-
-        assertEquals(fakeFood, felineSpy.eatMeat());
-        Mockito
-                .verify(felineSpy)
-                .getFood("Хищник");
+        Feline feline = new Feline();
+        assertEquals(List.of("Животные", "Птицы", "Рыба"), feline.eatMeat());
     }
 
+
     @Test
-    public void getFamily_returnCorrectFamilyTest () {
+    public void getFamilyReturnCorrectFamilyTest () {
 
         Feline feline = new Feline();
         assertEquals("Кошачьи", feline.getFamily());
     }
 
     @Test
-    public void getKittens_withoutParamsTest () {
+    public void getKittensWithoutParamsTest () {
 
         int returnedKittens = 50;
 
@@ -45,7 +32,7 @@ public class FelineTests {
     }
 
     @Test
-    public void getKittens_defaultReturnsOne() {
+    public void getKittensDefaultReturnsOne() {
 
         Feline feline = new Feline();
 

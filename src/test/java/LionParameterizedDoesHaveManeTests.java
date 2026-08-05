@@ -28,16 +28,13 @@ public class LionParameterizedDoesHaveManeTests {
     }
 
     @Before
-    public void setUp() {
+    public void setUp() throws Exception{
         Feline felineMock = mock(Feline.class);
-        try {
             lion = new Lion(sex, felineMock);
-        } catch (Exception ignored) {
-        }
     }
 
     @Test
-    public void doesHaveMane_returnsExpectedValue() {
+    public void doesHaveManeReturnsExpectedValue() {
         assertEquals(expectedHasMane, lion.doesHaveMane());
     }
 

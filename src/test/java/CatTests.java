@@ -8,7 +8,6 @@ import org.mockito.junit.MockitoJUnitRunner;
 import java.util.List;
 import static org.junit.Assert.*;
 
-
 @RunWith(MockitoJUnitRunner.class)
 public class CatTests {
 
@@ -16,32 +15,40 @@ public class CatTests {
     private Feline felineMock;
 
     @Test
-    public void getSound_returnsCorrectSoundTest () {
+    public void getSoundReturnsCorrectSoundTest () {
 
         Cat cat = new Cat(felineMock);
         assertEquals("Мяу", cat.getSound());
     }
 
+    // Используется фактический список из метода
+    // getFood - разделены проверки assert и verify
     @Test
-    public void getFood_returnsMeatFromFelineTest () throws Exception{
+    public void getFoodCatTriggerFelineTest () throws Exception {
 
-        List<String> expectedFood = List.of("Еда1", "Еда2", "Еда3");
+        Cat cat = new Cat(felineMock);
+
+        cat.getFood();
+        Mockito
+                .verify(felineMock)
+                .eatMeat();
+    }
+    @Test
+    public void getFoodReturnsMeatFromFelineTest () throws Exception {
+
+        List<String> expectedFood = List.of("Животные", "Птицы", "Рыба");
         Mockito
                 .when(felineMock.eatMeat())
                 .thenReturn(expectedFood);
 
         Cat cat = new Cat(felineMock);
-
         assertEquals(expectedFood, cat.getFood());
-        Mockito
-                .verify(felineMock)
-                .eatMeat();
     }
 
     @Test
-    public void getFood_returnsExceptionTest() throws Exception {
+    public void getFoodReturnsExceptionTest() throws Exception {
 
-        String testMessage = "Ошибка кошачьей еды";
+        String testMessage = "Неизвестный вид животного, используйте значение Травоядное или Хищник";
         Mockito
                 .when(felineMock.eatMeat())
                 .thenThrow(new Exception(testMessage));

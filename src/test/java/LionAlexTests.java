@@ -16,35 +16,38 @@ public class LionAlexTests {
     private Feline felineMock;
 
     @Test
-    public void getFriends_returnFriendsListTest () throws Exception {
+    public void getFriendsReturnFriendsListTest () throws Exception {
 
         LionAlex alex = new LionAlex(felineMock);
-        List<String> friends = alex.getFriends();
 
-        assertNotNull(friends);
-        assertEquals(3, friends.size());
-        assertTrue(friends.contains("Марти"));
-        assertTrue(friends.contains("Глория"));
-        assertTrue(friends.contains("Мелман"));
+        assertEquals(
+                List.of("Марти", "Глория", "Мелман"),
+                alex.getFriends());
     }
 
     @Test
-    public void getPlaceOfLiving_returnPlaceTest () throws Exception {
+    public void getPlaceOfLivingReturnPlaceTest () throws Exception {
 
         LionAlex alex = new LionAlex(felineMock);
         assertEquals("Нью-Йоркский зоопарк", alex.getPlaceOfLiving());
     }
 
+    //getKittens - разделены проверки assert и verify
     @Test
-    public void getKittens_returnsAlwaysZeroTest () throws Exception {
+    public void getKittenNotTriggerFelineTest () throws Exception {
 
-        LionAlex alex = new LionAlex(felineMock);
-
-        assertEquals(0, alex.getKittens());
         // проверяем, что метод НЕ обращается к Feline, сам вызывая 0
+        LionAlex alex = new LionAlex(felineMock);
+        alex.getKittens();
         Mockito
                 .verify(felineMock, never())
                 .getKittens();
 
+    }
+    @Test
+    public void getKittensReturnsAlwaysZeroTest () throws Exception {
+
+        LionAlex alex = new LionAlex(felineMock);
+        assertEquals(0, alex.getKittens());
     }
 }
